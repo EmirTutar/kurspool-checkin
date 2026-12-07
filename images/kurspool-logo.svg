@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Kurspool">
+  <rect width="120" height="120" rx="28" fill="#0b1116"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="11">
+    <path d="M40 32v56" stroke="#ffffff"/>
+    <path d="M52 58 76 34" stroke="#00d4b4"/>
+    <path d="M60 66 80 88" stroke="#ffffff"/>
+  </g>
+</svg>

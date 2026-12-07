@@ -6,7 +6,7 @@
 <!-- one of the pages that can show each other without a page load (engine/nav.js swaps them into the same document) -->
 <meta name="dl-page" content="deck">
 <title>Kurspool · Portfolio Check-in | DL School</title>
-<link rel="icon" href="images/dl-logo.png">
+<link rel="icon" href="images/kurspool-logo.svg">
 <!-- hold the first paint (and a page-to-page transition's picture of this page) until the whole file is parsed and the script has drawn it: over a slow connection the page arrives in pieces and the transition would show it blank -->
 <link rel="expect" href="#dl-ready" blocking="render">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -5065,7 +5065,7 @@ body.printing .card.l-cover {
 <body class="on-cover">
 
 <header class="top">
-  <a class="brand glass-pill" href="../1126/" aria-label="Digitale Leute School"><img src="images/dl-logo.png" alt="Digitale Leute"></a>
+  <a class="brand glass-pill" href="./" aria-label="Kurspool"><img src="images/kurspool-logo.svg" alt="Kurspool"></a>
   <div class="deck-title glass-pill"><div class="dt-in"><b id="dt-title"></b><i></i><span id="dt-sec"></span></div></div>
   <div class="seg lang" role="group" aria-label="Sprache / Language"><span class="knob"></span><button data-lang="de" class="mono">DE</button><button data-lang="en" class="mono">EN</button></div>
 </header>
@@ -5439,7 +5439,7 @@ const constellation =
       .slice(0, 4)
       .map((src, i) => `<div class="float f${i + 1}">${icon(src, 'xl')}</div>`)
       .join('')}
-    <div class="float f5"><span class="ico ico-hero"><img src="images/dl-logo.png" alt=""></span></div></div></div>`;
+    <div class="float f5"><span class="ico ico-hero"><img src="images/kurspool-logo.svg" alt=""></span></div></div></div>`;
 /* artifact / concept icons for `kinds` and `skills`: a built-in key (spec, ticket, story, review, task, project, epic) or an image URL */
 const svg24 = p =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
@@ -6160,7 +6160,7 @@ Object.assign(LAYOUTS, {
       .slice(0, 4)
       .map((src, i) => `<div class="float f${i + 1}">${icon(src, 'xl')}</div>`)
       .join('')}
-    <div class="float f5"><span class="ico ico-hero"><img src="images/dl-logo.png" alt=""></span></div></div></div></div></div>`
+    <div class="float f5"><span class="ico ico-hero"><img src="images/kurspool-logo.svg" alt=""></span></div></div></div></div></div>`
 });
 Object.assign(LAYOUTS, {
   /* With steps, reveal the left column first, then the right column and hint. */
@@ -7936,13 +7936,13 @@ const MIRO='https://miro.com/app/board/uXjVEU-40eA=/';
 const SLIDES=[
   {layout:'cover',
    icons:['images/icons/lucide-book-open.svg','images/icons/lucide-calendar-check.svg','images/icons/lucide-graduation-cap.svg','images/icons/fav-miro.com.png'],
-   de:{eyebrow:'Portfolio-Projekt · Check-in · Emircan Tutar',title:'Jeder Kurs an <em>einem Ort</em>',lead:'Für Teilnehmende von Kursen mit vielen Modulen bauen wir <b>Kurspool</b>, ein Kurs-Dashboard, damit sie in unter einer Minute sehen, was neu ist, was fällig ist und was noch offen ist.',facts:['5 Minuten','1 / 1 / 2 / 1'],cta:'Präsentation starten'},
-   en:{eyebrow:'Portfolio Project · Check-in · Emircan Tutar',title:'Every course in <em>one place</em>',lead:'For learners in multi-module courses we build <b>Kurspool</b>, a course dashboard, so that they see what is new, what is due and what is still open in under a minute.',facts:['5 minutes','1 / 1 / 2 / 1'],cta:'Start presentation'}},
+   de:{eyebrow:'Portfolio-Projekt · Check-in · Emircan Tutar',title:'Jeder Kurs an <em>einem Ort</em>',lead:'Für Teilnehmende von Kursen mit vielen Modulen baue ich <b>Kurspool</b>, ein Kurs-Dashboard, damit sie in unter einer Minute sehen, was neu ist, was fällig ist und was noch offen ist.',facts:['5 Minuten','1 / 1 / 2 / 1'],cta:'Präsentation starten'},
+   en:{eyebrow:'Portfolio Project · Check-in · Emircan Tutar',title:'Every course in <em>one place</em>',lead:'For learners in multi-module courses I’m building <b>Kurspool</b>, a course dashboard, so that they see what is new, what is due and what is still open in under a minute.',facts:['5 minutes','1 / 1 / 2 / 1'],cta:'Start presentation'}},
 
   /* ---------- 1 · Idea & target group (≈ 1 min) ---------- */
   {layout:'quiet',as:'icons',marks:['images/marks/w-menu_book.svg','images/marks/w-forum.svg','images/marks/w-public.svg','images/marks/w-history.svg'],
-   de:{eyebrow:'1 · Idee & Zielgruppe',title:'Das Problem',items:[['Jedes Modul ist ein eigener Kurs','Um zu sehen, was neu ist, öffne ich jeden einzeln'],['Alles in einem Stream','Sessions, Aufzeichnungen, Feedback und Orga, nur mit Emojis markiert'],['Links überall verstreut','Classroom, Drive, Kalender, Slack, Miro: jedes mit eigenem Login'],['Kein „gelesen / gesehen“','Einen Tag verpasst, und der Faden ist weg']]},
-   en:{eyebrow:'1 · Idea & target group',title:'The problem',items:[['Every module is its own course','To see what is new, I open each one'],['Everything in one stream','Sessions, recordings, feedback and organization notes, only marked by emojis'],['Links spread across tools','Classroom, Drive, Calendar, Slack, Miro: each with its own login'],['No “read / watched” status','Miss one day, and you lose the thread']]}},
+   de:{eyebrow:'1 · Idee & Zielgruppe',title:'Das Problem',items:[['Jedes Modul ist ein eigener Kurs','Um zu sehen, was neu ist, öffne ich jeden einzeln'],['Alles in einem Stream','Sessions, Aufzeichnungen, Feedback und Orga, alles durcheinander'],['Links überall verstreut','Classroom, Drive, Kalender, Slack, Miro: jedes mit eigenem Login'],['Kein „gelesen / gesehen“','Einen Tag verpasst, und der Faden ist weg']]},
+   en:{eyebrow:'1 · Idea & target group',title:'The problem',items:[['Every module is its own course','To see what is new, I open each one'],['Everything in one stream','Sessions, recordings, feedback and organization notes, all mixed together'],['Links spread across tools','Classroom, Drive, Calendar, Slack, Miro: each with its own login'],['No “read / watched” status','Miss one day, and you lose the thread']]}},
 
   {layout:'irow',icons:['images/icons/lucide-user-round.svg','images/icons/lucide-users.svg','images/icons/lucide-graduation-cap.svg'],
    de:{eyebrow:'1 · Idee & Zielgruppe',title:'Für wen?',items:['Teilnehmende','Kursleitungen','Schulen (zahlen)']},
@@ -7954,22 +7954,22 @@ const SLIDES=[
 
   /* ---------- 2 · Key hypotheses (≈ 1 min) ---------- */
   {layout:'table',colMarks:['images/marks/w-flag.svg','images/marks/w-help.svg','images/marks/w-priority_high.svg'],rowMarks:['images/marks/w-lucide-user-round.svg','images/marks/w-payments.svg','images/marks/w-build.svg'],
-   de:{eyebrow:'2 · Hypothesen',title:'Was ich glaube',columns:['Typ','Wir glauben, dass …','Status'],
-     rows:[['Desirability','Teilnehmende Kurspool an <b>3+ Tagen pro Woche</b> nutzen statt Classroom direkt zu öffnen','<b style="color:var(--red)">Annahme · am riskantesten</b>'],
+   de:{eyebrow:'2 · Hypothesen',title:'Was ich glaube',columns:['Typ','Ich glaube, dass …','Status'],
+     rows:[['Desirability','Teilnehmende Kurspool an <b>3+ Tagen pro Woche</b> nutzen, statt jedes Kurs-Tool einzeln zu öffnen','<b style="color:var(--red)">Annahme · am riskantesten</b>'],
            ['Viability','Bildungsanbieter eine <b>monatliche Gebühr pro Organisation</b> zahlen','Annahme'],
            ['Feasibility','der tägliche Import <b>2 Wochen ohne manuellen Fix</b> läuft','Annahme']],
      foot:'Noch nichts davon ist validiert.'},
-   en:{eyebrow:'2 · Key hypotheses',title:'What I believe',columns:['Type','We believe that …','Status'],
-     rows:[['Desirability','learners use Kurspool on <b>3+ days a week</b> instead of opening Classroom directly','<b style="color:var(--red)">Assumption · most risky</b>'],
+   en:{eyebrow:'2 · Key hypotheses',title:'What I believe',columns:['Type','I believe that …','Status'],
+     rows:[['Desirability','learners use Kurspool on <b>3+ days a week</b> instead of opening every course tool on its own','<b style="color:var(--red)">Assumption · most risky</b>'],
            ['Viability','training providers pay a <b>monthly fee per organization</b>','Assumption'],
            ['Feasibility','the daily import runs <b>2 weeks without a manual fix</b>','Assumption']],
      foot:'None of these is validated yet.'}},
 
   {layout:'checkin',timeIcons:['images/icons/lucide-users.svg','images/icons/lucide-pen-line.svg'],ruleIcons:['images/icons/lucide-gauge.svg','images/icons/lucide-calendar-check.svg','images/icons/lucide-circle-help.svg'],
-   de:{eyebrow:'2 · Riskanteste Annahme',title:'D1: Kommen sie wieder?',lead:'Mein größtes Risiko ist nicht die Technik, sondern die <b>Nutzung</b>. Öffnen alle weiter Classroom direkt, bleibt Kurspool eine nette Idee.',facts:['Als Nächstes validieren'],
+   de:{eyebrow:'2 · Riskanteste Annahme',title:'D1: Kommen sie wieder?',lead:'Mein größtes Risiko ist nicht die Technik, sondern die <b>Nutzung</b>. Öffnen alle weiter jedes Tool einzeln (Classroom, Drive, Kalender, Slack, Miro …), bleibt Kurspool eine nette Idee. Das Dashboard muss sie <b>alle an einem Ort</b> verbinden.',facts:['Als Nächstes validieren'],
      timing:['Test',[['Ganze Kohorte einladen','Nutzung 3 Wochen lang tracken'],['Kurze Umfrage','Am Ende von Woche 3']]],
      rules:['Messen & entscheiden',[['Messgröße','Aktive Tage pro Person (Logins, Statusänderungen)'],['Bestanden wenn','≥ 50 % der Eingeladenen sind in Woche 3 an 3+ Tagen aktiv'],['Sonst','Mit den Nutzenden reden, bevor ich mehr Features baue']]]},
-   en:{eyebrow:'2 · Riskiest assumption',title:'D1: Will they come back?',lead:'My biggest risk is not technology, it is <b>adoption</b>. If learners keep opening Classroom directly, Kurspool is just a nice idea.',facts:['Validate next'],
+   en:{eyebrow:'2 · Riskiest assumption',title:'D1: Will they come back?',lead:'My biggest risk is not technology, it is <b>adoption</b>. If learners keep opening every tool on its own (Classroom, Drive, Calendar, Slack, Miro …), Kurspool is just a nice idea. The dashboard has to link them <b>all in one place</b>.',facts:['Validate next'],
      timing:['Test',[['Invite the whole cohort','Track usage for 3 weeks'],['Short survey','At the end of week 3']]],
      rules:['Measure & decide',[['Metric','Active days per person (logins, status changes)'],['Passes when','≥ 50 % of invited learners are active on 3+ days in week 3'],['Otherwise','Talk to learners before building more features']]]}},
 
@@ -7984,24 +7984,24 @@ const SLIDES=[
      right:['Now: bring courses together',['One dashboard on top of the tools a course already uses','Material stays in its source, Kurspool only links it','New, open, done: across all modules']],
      hint:'Why: the real pain in the context analysis is <b>finding</b>, not creating.'}},
 
-  {layout:'feature',stack:1,img:'images/shot-kurspool.jpg',badge:'images/icons/kurspool-mark.svg',badgeDark:true,src:'Screenshot · <a href="https://kurspool.vercel.app" target="_blank" rel="noopener">kurspool.vercel.app</a> · 7 Dec 2026',
-   de:{title:'Kurspool',pills:['Prototyp live mit meiner Batch','Täglicher Classroom-Import','Next.js · Supabase · Vercel']},
-   en:{title:'Kurspool',pills:['Prototype live for my batch','Daily Classroom import','Next.js · Supabase · Vercel']}},
+  {layout:'feature',stack:1,img:'images/shot-kurspool.jpg',badge:'images/kurspool-logo.svg',badgeDark:true,src:'Screenshot · <a href="https://kurspool.vercel.app" target="_blank" rel="noopener">kurspool.vercel.app</a> · 7 Dec 2026',
+   de:{title:'Kurspool',pills:['Prototyp live mit meiner Batch','Material, Termine & Links an einem Ort','Next.js · Supabase · Vercel']},
+   en:{title:'Kurspool',pills:['Prototype live for my batch','Material, schedule & links in one place','Next.js · Supabase · Vercel']}},
 
   {layout:'compare',icons:['images/icons/lucide-dumbbell.svg','images/icons/lucide-sparkles.svg'],
    de:{eyebrow:'3 · Entscheidung',title:'Vom Prototyp zum Produkt',
-     left:['Prototyp · Repo kurspool',['Eine Batch, ein Classroom-Bereich','Ein Betreuungskonto importiert alles','Feste Emoji-Regeln für Kategorien','Ziel: Nutzen Lernende es? (D1)']],
-     right:['Produkt · neues Repo',['Organisation › Kurs › Durchgang › Kohorte','Zugriffsregeln neu, mit Tests gegen Datenlecks','Rollen und Einladungen pro Kurs','Classroom als eine Quelle unter mehreren']],
+     left:['Prototyp · Repo kurspool',['Eine Batch, feste Quellen','Ein Betreuungskonto importiert alles','Feste Emoji-Regeln für Kategorien','Ziel: Nutzen Lernende es? (D1)']],
+     right:['Produkt · neues Repo',['Organisation › Kurs › Durchgang › Kohorte','Zugriffsregeln neu, mit Tests gegen Datenlecks','Rollen und Einladungen pro Kurs','Jedes Kurs-Tool als Quelle: Drive, Moodle, M365 …']],
      hint:'Ich baue den Prototyp bewusst <b>nicht</b> um: Er beantwortet „wollen Lernende das?“, das neue Repo „können viele Organisationen es betreiben?“.'},
    en:{eyebrow:'3 · Decision',title:'From prototype to product',
-     left:['Prototype · kurspool repo',['One batch, one Classroom section','One maintainer account imports everything','Fixed emoji rules for categories','Goal: do learners use it? (D1)']],
-     right:['Product · new repo',['Organization › course › run › cohort','Access rules rewritten, with leak tests','Roles and invites per course','Classroom as one source among several']],
+     left:['Prototype · kurspool repo',['One batch, a fixed set of sources','One maintainer account imports everything','Fixed emoji rules for categories','Goal: do learners use it? (D1)']],
+     right:['Product · new repo',['Organization › course › run › cohort','Access rules rewritten, with leak tests','Roles and invites per course','Any course tool as a source: Drive, Moodle, M365 …']],
      hint:'I deliberately <b>don’t</b> rebuild the prototype: it answers “do learners want this?”, the new repo answers “can many organizations run it?”.'}},
 
   /* ---------- 4 · Next steps (≈ 1 min) ---------- */
   {layout:'promote',
-   de:{q:'Meine Frage an euch',title:'Würdet <em>ihr</em> Kurspool vor Classroom öffnen? Und was bringt euch dazu, wiederzukommen?'},
-   en:{q:'My question for you',title:'Would <em>you</em> open Kurspool before Classroom? And what would make you come back?'}},
+   de:{q:'Meine Frage an euch',title:'Würdet <em>ihr</em> Kurspool zuerst öffnen, statt zwischen allen Kurs-Tools zu springen? Und was bringt euch dazu, wiederzukommen?'},
+   en:{q:'My question for you',title:'Would <em>you</em> open Kurspool first, instead of jumping between all the course tools? And what would make you come back?'}},
 
   {layout:'closing',
    icons:['images/icons/lucide-book-open.svg','images/icons/lucide-calendar-check.svg','images/icons/lucide-graduation-cap.svg','images/icons/fav-miro.com.png'],
