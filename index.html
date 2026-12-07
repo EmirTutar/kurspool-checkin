@@ -5061,48 +5061,7 @@ body.printing .card.l-cover {
   font-size: 14px;
 }
 
-/* ---------- Kurspool deck: large demo video, readable question ---------- */
-.demo {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  height: 100%;
-}
-.demo-top {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  text-align: center;
-}
-.demo-top h2 {
-  font-size: clamp(26px, calc(2.4 * var(--deck-vw)), 34px);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-.demo-media {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-.demo-media .shot-frame {
-  background: #000;
-}
-.demo-media video {
-  display: block;
-  width: min(calc(100 * var(--deck-vw) - 140px), calc((var(--ch) - 170px) * 2.031));
-  aspect-ratio: 1568 / 772;
-  height: auto;
-}
-.demo-media .src {
-  font-size: 12px;
-  color: var(--ink-4);
-}
+/* ---------- Kurspool deck: readable question ---------- */
 .stmt.pro h2 .q-sub {
   display: block;
   margin-top: 0.7em;
@@ -8036,10 +7995,6 @@ const SLIDES=[
      right:['Now: bring courses together',['One dashboard on top of the tools a course already uses','Material stays in its source, Kurspool only links it','New, open, done: across all modules']],
      hint:'Why: the real pain in the context analysis is <b>finding</b>, not creating.'}},
 
-  {layout:'demo',video:'videos/demo.mp4',poster:'videos/demo.jpg',src:'Live prototype · <a href="https://kurspool.vercel.app" target="_blank" rel="noopener">kurspool.vercel.app</a> · recorded 7 Dec 2026',
-   de:{eyebrow:'3 · Aktueller Stand',title:'Der Prototyp in 20 Sekunden',pills:['Live mit meiner Batch','Material, Termine & Links an einem Ort','Next.js · Supabase · Vercel']},
-   en:{eyebrow:'3 · Current state',title:'The prototype in 20 seconds',pills:['Live for my batch','Material, schedule & links in one place','Next.js · Supabase · Vercel']}},
-
   {layout:'compare',icons:['images/icons/lucide-dumbbell.svg','images/icons/lucide-sparkles.svg'],
    de:{eyebrow:'3 · Entscheidung',title:'Vom Prototyp zum Produkt',
      left:['Prototyp · Repo kurspool',['Eine Batch, feste Quellen','Ein Betreuungskonto importiert alles','Feste Emoji-Regeln für Kategorien','Ziel: Nutzen Lernende es? (D1)']],
@@ -8049,6 +8004,20 @@ const SLIDES=[
      left:['Prototype · kurspool repo',['One batch, a fixed set of sources','One maintainer account imports everything','Fixed emoji rules for categories','Goal: do learners use it? (D1)']],
      right:['Product · new repo',['Organization › course › run › cohort','Access rules rewritten, with leak tests','Roles and invites per course','Any course tool as a source: Drive, Moodle, M365 …']],
      hint:'I deliberately <b>don’t</b> rebuild the prototype: it answers “do learners want this?”, the new repo answers “can many organizations run it?”.'}},
+
+  {layout:'table',steps:false,colMarks:['images/marks/w-schedule.svg','images/marks/w-checklist.svg','images/marks/w-help.svg'],rowMarks:['images/marks/w-bolt.svg','images/marks/w-trending_up.svg','images/marks/w-event_available.svg','images/marks/w-lucide-ban.svg'],
+   de:{eyebrow:'3 · Roadmap · Now / Next / Later',title:'Was, wann und warum',columns:['Wann','Was','Warum'],
+     rows:[['Now · Q1 2027','<b>Import-Alarme + Nutzungszahlen</b>Onboarding, Seiten fürs Handy','Ohne Nutzungszahlen kann ich D1 nicht beurteilen, und ein unzuverlässiger Import zerstört Vertrauen (F2)'],
+           ['Next','<b>Neues Repo für viele Organisationen</b>Rollen, Zugriffsregeln mit Leak-Tests','Lohnt sich erst, wenn Lernende es nutzen. Zahlende Organisationen (V1) brauchen es'],
+           ['Later','<b>Mehr Quellen und KI als Opt-in</b>Drive, Moodle, M365 · Wochenbriefing, „Frag deinen Kurs“','KI hilft erst, wenn alles Material an einem Ort ist, und bringt Kosten- und Datenschutzrisiken'],
+           ['Bewusst weggelassen','<b>Noten, Abgaben, Dateikopien</b>Kein Zurückschreiben in die Tools','Nur lesen hält den Zugriff einfach und sicher. Die Tools bleiben die Quelle']],
+     foot:'Roadmap und MVP-Backlog auf dem Miro-Board · <a href="https://github.com/users/EmirTutar/projects/3" target="_blank" rel="noopener">alle 75 Ideen im Backlog ↗</a>'},
+   en:{eyebrow:'3 · Roadmap · Now / Next / Later',title:'What, when and why',columns:['When','What','Why'],
+     rows:[['Now · Q1 2027','<b>Import alerts + usage metrics</b>Onboarding, phone-ready pages','Without usage numbers I can’t judge D1, and an unreliable import kills trust (F2)'],
+           ['Next','<b>New repo for many organizations</b>Roles, access rules with leak tests','Only worth it once learners use it. Paying organizations (V1) need it'],
+           ['Later','<b>More sources and opt-in AI</b>Drive, Moodle, M365 · weekly briefing, “ask your course”','AI only helps once all material is in one place, and it brings cost and privacy risks'],
+           ['Left out on purpose','<b>Grades, submissions, file copies</b>No writing back to the tools','Read-only keeps access simple and safe. The tools stay the source of truth']],
+     foot:'Roadmap and MVP backlog on the Miro board · <a href="https://github.com/users/EmirTutar/projects/3" target="_blank" rel="noopener">all 75 ideas in the backlog ↗</a>'}},
 
   /* ---------- 4 · Next steps (≈ 1 min) ---------- */
   {layout:'promote',
@@ -8079,9 +8048,6 @@ const capCard = (it, at = '', cls = '') =>
   `<figure class="cap ${cls}" ${at} style="--x:${it.x || 0}px;--y:${it.y || 0}px;--r:${it.r || 0}deg;--w:${it.w || 520}px"><div class="cap-img" style="--hr:${(it.h || 620) / 1280}"><img src="${CAP(it.img)}" alt="" decoding="async"></div><figcaption>${src(it.src)}</figcaption></figure>`;
 
 DL.layouts({
-  /* demo: a large looping product video with a compact heading and pills. Shared: `video, poster, src?`. de/en: `eyebrow, title, pills?` */
-  demo: (s, c) =>
-    `<div class="card-inner"><div class="demo"><div class="demo-top"><span class="eyebrow">${c.eyebrow}</span><h2>${c.title}</h2></div><figure class="demo-media"><span class="shot-frame"><video src="${s.video}" poster="${s.poster}" width="1568" height="772" muted loop playsinline preload="auto"></video></span>${s.src ? `<figcaption class="src">${s.src}</figcaption>` : ''}</figure>${c.pills ? `<div class="pills">${c.pills.map(p => `<span>${p}</span>`).join('')}</div>` : ''}</div></div>`,
   /* magic 8 ball: one click turns the ball to its window, shakes it (a real 3D icosahedron tumbles in the ink),
      then the camera flies in while the die surfaces with a random answer. de/en: `title, answers:[[line, line], …]` */
   eightball: (s, c) =>
