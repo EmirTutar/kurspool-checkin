@@ -5148,6 +5148,9 @@ body.printing .card.l-cover {
 .bmc-foot { margin: 14px 0 0; text-align: center; font-size: 14px; color: var(--ink-3); }
 .bmc-foot b { color: var(--ink); font-weight: 600; }
 
+/* ---------- Kurspool deck: target group sub-lines ---------- */
+.iri b .iri-sub { display: block; margin-top: 8px; font-size: 15px; font-weight: 500; letter-spacing: -0.005em; line-height: 1.4; color: var(--ink-3); }
+
 /* ---------- Kurspool deck: readable question ---------- */
 .stmt.pro h2 .q-sub {
   display: block;
@@ -8042,9 +8045,9 @@ const SLIDES=[
    de:{eyebrow:'1 · Idee & Zielgruppe',title:'Das Problem',items:[['Jedes Modul ist ein eigener Kurs','Um zu sehen, was neu ist, öffne ich jeden einzeln'],['Alles in einem Stream','Sessions, Aufzeichnungen, Feedback und Orga, alles durcheinander'],['Links überall verstreut','Classroom, Drive, Kalender, Slack, Miro: jedes mit eigenem Login'],['Kein „gelesen / gesehen“','Einen Tag verpasst, und der Faden ist weg']]},
    en:{eyebrow:'1 · Idea & target group',title:'The problem',items:[['Every module is its own course','To see what is new, I open each one'],['Everything in one stream','Sessions, recordings, feedback and organization notes, all mixed together'],['Links spread across tools','Classroom, Drive, Calendar, Slack, Miro: each with its own login'],['No “read / watched” status','Miss one day, and you lose the thread']]}},
 
-  {layout:'irow',icons:['images/icons/lucide-user-round.svg','images/icons/lucide-users.svg','images/icons/lucide-graduation-cap.svg'],
-   de:{eyebrow:'1 · Idee & Zielgruppe',title:'Für wen?',items:['Teilnehmende','Kursleitungen','Schulen (zahlen)']},
-   en:{eyebrow:'1 · Idea & target group',title:'For whom?',items:['Learners','Course leads','Schools (who pay)']}},
+  {layout:'irow',icons:['images/icons/lucide-user-round.svg','images/icons/lucide-users.svg','images/icons/lucide-graduation-cap.svg','images/icons/lucide-handshake.svg'],
+   de:{eyebrow:'1 · Idee & Zielgruppe',title:'Für wen?',items:['Teilnehmende<span class="iri-sub">sehen alles an einem Ort</span>','Kursleitungen<span class="iri-sub">laden ihre Gruppe ein</span>','Schulen<span class="iri-sub">zahlen für ihre Kurse</span>','Organisationen<span class="iri-sub">Onboarding und Schulungen, alles in einem Dashboard</span>']},
+   en:{eyebrow:'1 · Idea & target group',title:'For whom?',items:['Learners<span class="iri-sub">see everything in one place</span>','Course leads<span class="iri-sub">invite their group</span>','Schools<span class="iri-sub">pay for their courses</span>','Organizations<span class="iri-sub">onboarding and training, all in one dashboard</span>']}},
 
   {layout:'promote',
    de:{q:'Warum lohnt sich das?',title:'Lernen ist schwer genug. Material finden sollte es nicht sein.'},
@@ -8072,16 +8075,6 @@ const SLIDES=[
      rules:['Measure & decide',[['Metric','Active days per person (logins, status changes)'],['Passes when','≥ 50 % of invited learners are active on 3+ days in week 3'],['Otherwise','Talk to learners before building more features']]]}},
 
   /* ---------- 3 · Current state (≈ 2 min) ---------- */
-  {layout:'compare',icons:['images/icons/lucide-pen-line.svg','images/icons/lucide-lightbulb.svg'],
-   de:{eyebrow:'3 · Aktueller Stand',title:'Was meine Meinung geändert hat',
-     left:['Vorher: Kurse erstellen',['Organisationen bauen eigene Kurse','KI macht aus Material Lektionen & Quizze','Konkurrenz: Moodle, ILIAS, TalentLMS']],
-     right:['Jetzt: Kurse zusammenführen',['Ein Dashboard über die Tools, die ein Kurs schon nutzt','Material bleibt in der Quelle, Kurspool verlinkt nur','Neu, offen, erledigt: über alle Module hinweg']],
-     hint:'Warum: Der echte Schmerz in der Kontextanalyse ist <b>Finden</b>, nicht Erstellen.'},
-   en:{eyebrow:'3 · Current state',title:'What changed my mind',
-     left:['Before: create courses',['Organizations build their own courses','AI turns material into lessons & quizzes','Competing with Moodle, ILIAS, TalentLMS']],
-     right:['Now: bring courses together',['One dashboard on top of the tools a course already uses','Material stays in its source, Kurspool only links it','New, open, done: across all modules']],
-     hint:'Why: the real pain in the context analysis is <b>finding</b>, not creating.'}},
-
   {layout:'bmc',
    icons:{kp:'images/icons/lucide-handshake.svg',ka:'images/marks/w-build.svg',kr:'images/marks/w-code.svg',vp:'images/icons/lucide-sparkles.svg',cr:'images/marks/w-forum.svg',ch:'images/marks/w-public.svg',cs:'images/icons/lucide-graduation-cap.svg',co:'images/marks/w-account_balance_wallet.svg',rv:'images/icons/lucide-banknote.svg'},
    tags:{vp:['D1',1],rv:['V1'],ka:['F2']},
@@ -8111,6 +8104,16 @@ const SLIDES=[
        cs:['Customers',['Learners','Courses','Schools + Organizations that <b>pay</b>']],
        co:['Costs',['Hosting and database','AI usage','Development time','Privacy and legal work']],
        rv:['Revenue',['Schools pay per active learner','Free for single groups','AI features cost extra','Paid setup for new tools']]}}},
+
+  {layout:'compare',icons:['images/icons/lucide-pen-line.svg','images/icons/lucide-lightbulb.svg'],
+   de:{eyebrow:'3 · Aktueller Stand',title:'Was meine Meinung geändert hat',
+     left:['Vorher: Kurse erstellen',['Organisationen bauen eigene Kurse','KI macht aus Material Lektionen & Quizze','Konkurrenz: Moodle, ILIAS, TalentLMS']],
+     right:['Jetzt: Kurse zusammenführen',['Ein Dashboard über die Tools, die ein Kurs schon nutzt','Material bleibt in der Quelle, Kurspool verlinkt nur','Neu, offen, erledigt: über alle Module hinweg']],
+     hint:'Warum: Der echte Schmerz in der Kontextanalyse ist <b>Finden</b>, nicht Erstellen.'},
+   en:{eyebrow:'3 · Current state',title:'What changed my mind',
+     left:['Before: create courses',['Organizations build their own courses','AI turns material into lessons & quizzes','Competing with Moodle, ILIAS, TalentLMS']],
+     right:['Now: bring courses together',['One dashboard on top of the tools a course already uses','Material stays in its source, Kurspool only links it','New, open, done: across all modules']],
+     hint:'Why: the real pain in the context analysis is <b>finding</b>, not creating.'}},
 
   /* ---------- 4 · Next steps (≈ 1 min) ---------- */
   {layout:'promote',
