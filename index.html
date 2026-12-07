@@ -5061,6 +5061,53 @@ body.printing .card.l-cover {
   font-size: 14px;
 }
 
+/* ---------- Kurspool deck: Business Model Canvas ---------- */
+.bmc {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-areas:
+    'kp kp ka ka vp vp cr cr cs cs'
+    'kp kp kr kr vp vp ch ch cs cs'
+    'co co co co co rv rv rv rv rv';
+  gap: 8px;
+}
+.bmc-kp { grid-area: kp; } .bmc-ka { grid-area: ka; } .bmc-kr { grid-area: kr; }
+.bmc-vp { grid-area: vp; } .bmc-cr { grid-area: cr; } .bmc-ch { grid-area: ch; }
+.bmc-cs { grid-area: cs; } .bmc-co { grid-area: co; } .bmc-rv { grid-area: rv; }
+.bmc-b {
+  padding: 12px 14px 13px;
+  border-radius: 14px;
+  border: 1px dotted rgba(11, 17, 22, 0.28);
+}
+.bmc-vp, .bmc-rv {
+  border-color: transparent;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(11, 17, 22, 0.06), 0 18px 40px -24px rgba(20, 40, 60, 0.35);
+}
+.bmc-b h3 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.bmc-vp h3, .bmc-rv h3 { color: var(--teal); }
+.bmc-b ul { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.bmc-b li { position: relative; padding-left: 13px; font-size: 13.5px; line-height: 1.35; color: var(--ink); }
+.bmc-b li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink-4);
+}
+.bmc-vp li::before, .bmc-rv li::before { background: var(--teal); }
+.bmc-co ul, .bmc-rv ul { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+
 /* ---------- Kurspool deck: readable question ---------- */
 .stmt.pro h2 .q-sub {
   display: block;
@@ -7995,29 +8042,29 @@ const SLIDES=[
      right:['Now: bring courses together',['One dashboard on top of the tools a course already uses','Material stays in its source, Kurspool only links it','New, open, done: across all modules']],
      hint:'Why: the real pain in the context analysis is <b>finding</b>, not creating.'}},
 
-  {layout:'compare',icons:['images/icons/lucide-dumbbell.svg','images/icons/lucide-sparkles.svg'],
-   de:{eyebrow:'3 · Entscheidung',title:'Vom Prototyp zum Produkt',
-     left:['Prototyp · Repo kurspool',['Eine Batch, feste Quellen','Ein Betreuungskonto importiert alles','Feste Emoji-Regeln für Kategorien','Ziel: Nutzen Lernende es? (D1)']],
-     right:['Produkt · neues Repo',['Organisation › Kurs › Durchgang › Kohorte','Zugriffsregeln neu, mit Tests gegen Datenlecks','Rollen und Einladungen pro Kurs','Jedes Kurs-Tool als Quelle: Drive, Moodle, M365 …']],
-     hint:'Ich baue den Prototyp bewusst <b>nicht</b> um: Er beantwortet „wollen Lernende das?“, das neue Repo „können viele Organisationen es betreiben?“.'},
-   en:{eyebrow:'3 · Decision',title:'From prototype to product',
-     left:['Prototype · kurspool repo',['One batch, a fixed set of sources','One maintainer account imports everything','Fixed emoji rules for categories','Goal: do learners use it? (D1)']],
-     right:['Product · new repo',['Organization › course › run › cohort','Access rules rewritten, with leak tests','Roles and invites per course','Any course tool as a source: Drive, Moodle, M365 …']],
-     hint:'I deliberately <b>don’t</b> rebuild the prototype: it answers “do learners want this?”, the new repo answers “can many organizations run it?”.'}},
-
-  {layout:'table',steps:false,colMarks:['images/marks/w-schedule.svg','images/marks/w-checklist.svg','images/marks/w-help.svg'],rowMarks:['images/marks/w-bolt.svg','images/marks/w-trending_up.svg','images/marks/w-event_available.svg','images/marks/w-lucide-ban.svg'],
-   de:{eyebrow:'3 · Roadmap · Now / Next / Later',title:'Was, wann und warum',columns:['Wann','Was','Warum'],
-     rows:[['Now · Q1 2027','<b>Import-Alarme + Nutzungszahlen</b>Onboarding, Seiten fürs Handy','Ohne Nutzungszahlen kann ich D1 nicht beurteilen, und ein unzuverlässiger Import zerstört Vertrauen (F2)'],
-           ['Next','<b>Neues Repo für viele Organisationen</b>Rollen, Zugriffsregeln mit Leak-Tests','Lohnt sich erst, wenn Lernende es nutzen. Zahlende Organisationen (V1) brauchen es'],
-           ['Later','<b>Mehr Quellen und KI als Opt-in</b>Drive, Moodle, M365 · Wochenbriefing, „Frag deinen Kurs“','KI hilft erst, wenn alles Material an einem Ort ist, und bringt Kosten- und Datenschutzrisiken'],
-           ['Bewusst weggelassen','<b>Noten, Abgaben, Dateikopien</b>Kein Zurückschreiben in die Tools','Nur lesen hält den Zugriff einfach und sicher. Die Tools bleiben die Quelle']],
-     foot:'Roadmap und MVP-Backlog auf dem Miro-Board · <a href="https://github.com/users/EmirTutar/projects/3" target="_blank" rel="noopener">alle 75 Ideen im Backlog ↗</a>'},
-   en:{eyebrow:'3 · Roadmap · Now / Next / Later',title:'What, when and why',columns:['When','What','Why'],
-     rows:[['Now · Q1 2027','<b>Import alerts + usage metrics</b>Onboarding, phone-ready pages','Without usage numbers I can’t judge D1, and an unreliable import kills trust (F2)'],
-           ['Next','<b>New repo for many organizations</b>Roles, access rules with leak tests','Only worth it once learners use it. Paying organizations (V1) need it'],
-           ['Later','<b>More sources and opt-in AI</b>Drive, Moodle, M365 · weekly briefing, “ask your course”','AI only helps once all material is in one place, and it brings cost and privacy risks'],
-           ['Left out on purpose','<b>Grades, submissions, file copies</b>No writing back to the tools','Read-only keeps access simple and safe. The tools stay the source of truth']],
-     foot:'Roadmap and MVP backlog on the Miro board · <a href="https://github.com/users/EmirTutar/projects/3" target="_blank" rel="noopener">all 75 ideas in the backlog ↗</a>'}},
+  {layout:'bmc',
+   de:{eyebrow:'3 · Business Model Canvas',title:'Wie Kurspool trägt',
+     blocks:{
+       kp:['Schlüssel&shy;partner',['Schulen und Bootcamps','APIs von Google, Moodle, Microsoft 365','Vercel + Supabase (EU-Datenbank)','KI-Anbieter, der nicht mit Daten trainiert']],
+       ka:['Schlüssel&shy;aktivitäten',['Konnektoren bauen und pflegen','Tägliche Importe betreiben und überwachen','Zugriffsregeln + Sicherheitstests']],
+       kr:['Schlüssel&shy;ressourcen',['Next.js-App + Supabase','Import-Pipeline und Konnektoren','Entwicklungszeit, Vertrauen der Schulen']],
+       vp:['Wertversprechen',['Alles Material aus jedem Kurs-Tool in einer Ansicht','Neu, offen, erledigt pro Modul','Termine, Fristen und Links an einem Ort','Material bleibt in der Quelle, EU-Hosting']],
+       cr:['Kundenbeziehung',['Self-Service: Login mit Google oder Link','Einladungen pro Kurs und Rolle','Persönliches Onboarding für Organisationen']],
+       ch:['Kanäle',['Mundpropaganda in Kohorten','Kursleitungen laden ein','Direkter Kontakt zu Bildungsanbietern']],
+       cs:['Kundensegmente',['Lernende in Kursen mit vielen Modulen','Kursleitungen, Trainer:innen, Tutor:innen','Schulen und Bildungsanbieter (zahlen)']],
+       co:['Kostenstruktur',['Hosting + Datenbank','KI-Nutzung pro Organisation','Entwicklung, Support, Onboarding','Recht: Datenschutz, AVV']],
+       rv:['Einnahmequellen',['Abo pro Organisation, nach aktiven Lernenden','Kostenlos für einzelne Kohorten','KI-Add-on mit Kontingent oder eigenem Key','Bezahltes Setup + eigene Konnektoren']]}},
+   en:{eyebrow:'3 · Business Model Canvas',title:'How Kurspool makes it work',
+     blocks:{
+       kp:['Key partners',['Schools and bootcamps','Google, Moodle and Microsoft 365 APIs','Vercel + Supabase (EU database)','AI provider that doesn’t train on data']],
+       ka:['Key activities',['Build and maintain connectors','Run and monitor daily imports','Access rules + security tests']],
+       kr:['Key resources',['Next.js app + Supabase','Import pipeline and connectors','Developer time, trust of schools']],
+       vp:['Value proposition',['All material from every course tool in one view','New, open, done per module','Schedule, due dates and links in one place','Material stays in its source, EU hosting']],
+       cr:['Customer relationships',['Self-service: sign in with Google or a link','Invitations per course and role','Personal onboarding for organizations']],
+       ch:['Channels',['Word of mouth inside cohorts','Course leads invite learners','Direct contact with training providers']],
+       cs:['Customer segments',['Learners in multi-module courses','Course leads, trainers, tutors','Schools and training providers (who pay)']],
+       co:['Cost structure',['Hosting + database','AI usage per organization','Development, support, onboarding','Legal: privacy policy, DPA']],
+       rv:['Revenue streams',['Subscription per organization, per active learner','Free for single cohorts','AI add-on with quota or own API key','Paid setup + custom connectors']]}}},
 
   /* ---------- 4 · Next steps (≈ 1 min) ---------- */
   {layout:'promote',
@@ -8048,6 +8095,14 @@ const capCard = (it, at = '', cls = '') =>
   `<figure class="cap ${cls}" ${at} style="--x:${it.x || 0}px;--y:${it.y || 0}px;--r:${it.r || 0}deg;--w:${it.w || 520}px"><div class="cap-img" style="--hr:${(it.h || 620) / 1280}"><img src="${CAP(it.img)}" alt="" decoding="async"></div><figcaption>${src(it.src)}</figcaption></figure>`;
 
 DL.layouts({
+  /* Business Model Canvas: nine blocks in the classic grid. de/en: `eyebrow, title, blocks:{kp,ka,kr,vp,cr,ch,cs,co,rv:[heading,[items]]}` */
+  bmc: (s, c) =>
+    `<div class="card-inner">${head(c, s)}<div class="bmc">${['kp', 'ka', 'kr', 'vp', 'cr', 'ch', 'cs', 'co', 'rv']
+      .map(k => {
+        const [h, items] = c.blocks[k];
+        return `<section class="bmc-b bmc-${k}"><h3>${h}</h3><ul>${items.map(li => `<li>${li}</li>`).join('')}</ul></section>`;
+      })
+      .join('')}</div></div>`,
   /* magic 8 ball: one click turns the ball to its window, shakes it (a real 3D icosahedron tumbles in the ink),
      then the camera flies in while the die surfaces with a random answer. de/en: `title, answers:[[line, line], …]` */
   eightball: (s, c) =>
