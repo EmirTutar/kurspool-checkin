@@ -8098,7 +8098,8 @@ const SLIDES=[
        cr:['Relationships',['Learners sign up on their own','Course leads invite their group','Personal onboarding for schools']],
        ch:['Channels',['Learners recommend it to each other','Course leads bring their courses','I contact schools/org directly']],
        cs:['Customers',['Learners','Courses','Schools + Organizations that <b>pay</b>']],
-       co:['Costs',['Hosting and database','AI usage','Development time','Privacy and legal work']]}}},
+       co:['Costs',['Hosting and database','AI usage','Development time','Privacy and legal work']],
+       rv:['Revenue',['Schools pay per active learner','Free for single groups','AI features cost extra','Paid setup for new tools']]}}},
 
   /* ---------- 4 · Next steps (≈ 1 min) ---------- */
   {layout:'promote',
@@ -8136,6 +8137,7 @@ DL.layouts({
     const STEP = { cs: 1, vp: 2, cr: 3, ch: 3, rv: 4, kp: 5, ka: 5, kr: 5, co: 6 },
       T = 7,
       blocks = ['kp', 'ka', 'kr', 'vp', 'cr', 'ch', 'cs', 'co', 'rv']
+        .filter(k => c.blocks[k])
         .map(k => {
           const [h, items] = c.blocks[k],
             tag = s.tags?.[k],
