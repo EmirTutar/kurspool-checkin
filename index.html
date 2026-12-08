@@ -5081,6 +5081,16 @@ body.printing .card.l-cover {
 /* ---------- Kurspool deck: target group sub-lines ---------- */
 .iri b .iri-sub { display: block; margin-top: 8px; font-size: 15px; font-weight: 500; letter-spacing: -0.005em; line-height: 1.4; color: var(--ink-3); }
 
+/* ---------- Kurspool deck: cover ---------- */
+.l-cover h1 .cover-slogan { display: block; margin-top: 0.35em; font-size: 0.4em; line-height: 1.15; letter-spacing: -0.03em; color: var(--ink); }
+.l-cover h1 .cover-slogan em { color: var(--teal); }
+.l-cover .float { z-index: 1; }
+.cover-flow { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.cover-flow line { stroke: var(--teal); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; opacity: 0.75; animation: cover-flow 1.6s linear infinite; }
+@keyframes cover-flow { to { stroke-dashoffset: -18; } }
+@media (prefers-reduced-motion: reduce) { .cover-flow line { animation: none; } }
+.float-label { position: absolute; left: 50%; top: calc(100% + 8px); translate: -50% 0; font-size: 13px; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
+
 /* ---------- Kurspool deck: readable question ---------- */
 .stmt.pro h2 .q-sub {
   display: block;
@@ -6189,8 +6199,9 @@ Object.assign(LAYOUTS, {
     <div class="constellation" aria-hidden="true"><div class="orbit-wrap"><div class="orbit"></div><div class="orbit o2"></div><div class="glow"></div>
     ${(s.icons || [])
       .slice(0, 4)
-      .map((src, i) => `<div class="float f${i + 1}">${icon(src, 'xl')}</div>`)
+      .map((src, i) => `<div class="float f${i + 1}">${icon(src, 'xl')}${c.iconLabels?.[i] ? `<span class="float-label">${c.iconLabels[i]}</span>` : ''}</div>`)
       .join('')}
+    ${s.flow ? `<svg class="cover-flow" viewBox="0 0 100 100" preserveAspectRatio="none">${[[25, 6.7], [93.3, 25], [6.7, 75], [75, 93.3]].map(([x, y]) => `<line x1="${x}" y1="${y}" x2="50" y2="50" vector-effect="non-scaling-stroke"/>`).join('')}</svg>` : ''}
     <div class="float f5"><span class="ico ico-hero"><img src="images/kurspool-logo.svg" alt=""></span></div></div></div></div></div>`
 });
 Object.assign(LAYOUTS, {
@@ -7965,10 +7976,10 @@ const DECK={
 };
 const MIRO='https://miro.com/app/board/uXjVEU-40eA=/';
 const SLIDES=[
-  {layout:'cover',
-   icons:['images/icons/lucide-book-open.svg','images/icons/lucide-calendar-check.svg','images/icons/lucide-graduation-cap.svg','images/icons/fav-miro.com.png'],
-   de:{eyebrow:'Portfolio-Projekt · Check-in · Emircan Tutar',title:'Jeder Kurs an <em>einem Ort</em>',lead:'Für Teilnehmende von Kursen mit vielen Modulen baue ich <b>Kurspool</b>, ein Kurs-Dashboard, damit sie in unter einer Minute sehen, was neu ist, was fällig ist und was noch offen ist.',facts:['5 Minuten','1 / 1 / 2 / 1'],cta:'Präsentation starten'},
-   en:{eyebrow:'Portfolio Project · Check-in · Emircan Tutar',title:'Every course in <em>one place</em>',lead:'For learners in multi-module courses I’m building <b>Kurspool</b>, a course dashboard, so that they see what is new, what is due and what is still open in under a minute.',facts:['5 minutes','1 / 1 / 2 / 1'],cta:'Start presentation'}},
+  {layout:'cover',flow:1,
+   icons:['images/icons/lucide-folder.svg','images/icons/lucide-calendar-check.svg','images/icons/lucide-message-circle.svg','images/icons/lucide-presentation.svg'],
+   de:{eyebrow:'Portfolio-Projekt · Emircan Tutar',title:'Kurspool<span class="cover-slogan">Jeder Kurs, jede Organisation. <em>Ein Ort.</em></span>',lead:'Ein Dashboard für alle Tools, die ein Kurs oder eine Organisation nutzt.',iconLabels:['Dateien','Kalender','Chat','Folien'],facts:['5 Minuten','1 / 1 / 2 / 1'],cta:'Präsentation starten'},
+   en:{eyebrow:'Portfolio Project · Emircan Tutar',title:'Kurspool<span class="cover-slogan">Every course, every organization. <em>One place.</em></span>',lead:'One dashboard for all the tools a course or organization uses.',iconLabels:['Files','Calendar','Chat','Slides'],facts:['5 minutes','1 / 1 / 2 / 1'],cta:'Start presentation'}},
 
   /* ---------- 1 · Idea & target group (≈ 1 min) ---------- */
   {layout:'quiet',as:'icons',marks:['images/marks/w-menu_book.svg','images/marks/w-forum.svg','images/marks/w-public.svg','images/marks/w-history.svg'],
